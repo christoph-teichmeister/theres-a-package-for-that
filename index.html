@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>There's a Package for That</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reset.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css" />
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&display=swap');
+
+    :root {
+      --bg: #0a0a0a;
+      --fg: #f0f0f0;
+      --accent: #00ff41;
+      --muted: #444;
+      --border: #2a2a2a;
+    }
+
+    .reveal-viewport { background: var(--bg); }
+
+    .reveal {
+      font-family: 'Space Mono', monospace;
+      font-size: 20px;
+      color: var(--fg);
+    }
+
+    /* ── TITLE SLIDE ── */
+    .slide-title h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5em;
+      letter-spacing: 0.04em;
+      line-height: 0.9;
+      color: var(--fg);
+      text-transform: uppercase;
+      margin: 0;
+    }
+    .slide-title h1 span { color: var(--accent); }
+    .slide-title .sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85em;
+      color: var(--muted);
+      margin-top: 1.2em;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ── USECASE SLIDE ── */
+    .slide-usecase {
+      display: flex !important;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      text-align: left;
+      padding: 0 2em !important;
+    }
+    .slide-usecase .label {
+      font-size: 0.65em;
+      color: var(--accent);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 0.8em;
+      border-left: 3px solid var(--accent);
+      padding-left: 0.7em;
+    }
+    .slide-usecase .scenario {
+      font-size: 1.6em;
+      line-height: 1.35;
+      color: var(--fg);
+      max-width: 800px;
+    }
+    .slide-usecase .scenario em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    /* ── TAGLINE SLIDE ── */
+    .slide-tagline {
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+    }
+    .slide-tagline h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5.5em;
+      letter-spacing: 0.05em;
+      color: var(--fg);
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .slide-tagline h2 span { color: var(--accent); }
+
+    /* ── PACKAGE REVEAL SLIDE ── */
+    .slide-package {
+      display: flex !important;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      text-align: left;
+      padding: 0 2em !important;
+    }
+    .slide-package .pkg-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4em;
+      color: var(--accent);
+      line-height: 1;
+      margin: 0;
+    }
+    .slide-package .pkg-desc {
+      font-size: 1em;
+      color: #aaa;
+      margin-top: 0.5em;
+      max-width: 680px;
+      line-height: 1.6;
+    }
+    .slide-package .pkg-install {
+      margin-top: 1em;
+      background: #111;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 0.6em 1em;
+      font-size: 0.85em;
+      color: var(--accent);
+      font-family: 'Space Mono', monospace;
+    }
+    .slide-package .qr-wrap {
+      margin-top: 1.4em;
+      display: flex;
+      align-items: center;
+      gap: 1.2em;
+    }
+    .slide-package .qr-wrap img {
+      width: 100px;
+      height: 100px;
+      border: 2px solid var(--border);
+      background: #fff;
+      padding: 4px;
+    }
+    .slide-package .qr-label {
+      font-size: 0.65em;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.6;
+    }
+    .slide-package .qr-label a {
+      color: #666;
+      text-decoration: none;
+      display: block;
+      word-break: break-all;
+      font-size: 0.9em;
+    }
+
+    /* ── END SLIDE ── */
+    .slide-end h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5em;
+      color: var(--fg);
+      margin: 0;
+    }
+    .slide-end p {
+      font-size: 0.8em;
+      color: var(--muted);
+      margin-top: 1em;
+      letter-spacing: 0.1em;
+    }
+    .slide-end a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ── GLOBAL OVERRIDES ── */
+    .reveal .slides section {
+      height: 100%;
+      box-sizing: border-box;
+    }
+    .reveal .slides > section {
+      padding: 60px 80px;
+    }
+
+    /* progress bar */
+    .reveal .progress { color: var(--accent); }
+    .reveal .controls { color: var(--accent); }
+
+    /* thick horizontal rule between slides */
+    .rule {
+      width: 48px;
+      height: 3px;
+      background: var(--accent);
+      margin: 1em 0;
+    }
+
+    /* section counter top-right */
+    .counter {
+      position: fixed;
+      top: 20px;
+      right: 28px;
+      font-size: 0.65em;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      font-family: 'Space Mono', monospace;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ══ TITLE ══ -->
+    <section class="slide-title" data-background-color="#0a0a0a">
+      <h1>There's a<br/><span>Package</span><br/>for That.</h1>
+      <div class="sub">A Django Lightning Talk &nbsp;·&nbsp; awesomedjango.org</div>
+    </section>
+
+    <!-- ══ 1: AUDIT TRAIL ══ -->
+    <section>
+      <section class="slide-usecase" data-background-color="#0a0a0a">
+        <div class="label">Use Case #01</div>
+        <div class="scenario">
+          Your client asks:<br/>
+          <em>"Who changed that record,<br/>and when?"</em><br/><br/>
+          You have <em>no audit trail</em>.<br/>
+          You have no idea.
+        </div>
+      </section>
+      <section class="slide-tagline" data-background-color="#0a0a0a">
+        <h2>There's a<br/><span>package</span><br/>for that.</h2>
+      </section>
+      <section class="slide-package" data-background-color="#0a0a0a">
+        <div class="pkg-name">django-simple-history</div>
+        <div class="rule"></div>
+        <div class="pkg-desc">
+          Stores a full change history for every model instance.<br/>
+          View diffs, revert changes — straight from the Django admin.
+        </div>
+        <div class="pkg-install">pip install django-simple-history</div>
+        <div class="qr-wrap">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&color=00ff41&bgcolor=0a0a0a&data=https://github.com/django-commons/django-simple-history" alt="QR Code" />
+          <div class="qr-label">
+            Scan to open<br/>
+            <a href="https://github.com/django-commons/django-simple-history">github.com/django-commons/<br/>django-simple-history</a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ══ 2: TAGS ══ -->
+    <section>
+      <section class="slide-usecase" data-background-color="#0a0a0a">
+        <div class="label">Use Case #02</div>
+        <div class="scenario">
+          You need to tag blog posts,<br/>
+          products, and articles<br/>
+          with <em>user-defined labels</em>.<br/><br/>
+          Rolling your own<br/>M2M tag system — <em>again.</em>
+        </div>
+      </section>
+      <section class="slide-tagline" data-background-color="#0a0a0a">
+        <h2>There's a<br/><span>package</span><br/>for that.</h2>
+      </section>
+      <section class="slide-package" data-background-color="#0a0a0a">
+        <div class="pkg-name">django-taggit</div>
+        <div class="rule"></div>
+        <div class="pkg-desc">
+          One field. Any model. Full tag support with querysets.<br/>
+          Add <code>TaggableManager()</code> and you're done.
+        </div>
+        <div class="pkg-install">pip install django-taggit</div>
+        <div class="qr-wrap">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&color=00ff41&bgcolor=0a0a0a&data=https://github.com/jazzband/django-taggit" alt="QR Code" />
+          <div class="qr-label">
+            Scan to open<br/>
+            <a href="https://github.com/jazzband/django-taggit">github.com/jazzband/django-taggit</a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ══ 3: BACKGROUND TASKS ══ -->
+    <section>
+      <section class="slide-usecase" data-background-color="#0a0a0a">
+        <div class="label">Use Case #03</div>
+        <div class="scenario">
+          Sending emails, resizing images,<br/>
+          calling external APIs —<br/>
+          all <em>blocking your request cycle</em>.<br/><br/>
+          Users are staring at<br/>a <em>spinning loader</em>.
+        </div>
+      </section>
+      <section class="slide-tagline" data-background-color="#0a0a0a">
+        <h2>There's a<br/><span>package</span><br/>for that.</h2>
+      </section>
+      <section class="slide-package" data-background-color="#0a0a0a">
+        <div class="pkg-name">Celery</div>
+        <div class="rule"></div>
+        <div class="pkg-desc">
+          Robust, broker-agnostic distributed task queue.<br/>
+          Offload anything heavy. Schedule it. Retry it. Monitor it with Flower.
+        </div>
+        <div class="pkg-install">pip install celery</div>
+        <div class="qr-wrap">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&color=00ff41&bgcolor=0a0a0a&data=https://github.com/celery/celery" alt="QR Code" />
+          <div class="qr-label">
+            Scan to open<br/>
+            <a href="https://github.com/celery/celery">github.com/celery/celery</a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ══ 4: PERMISSIONS ══ -->
+    <section>
+      <section class="slide-usecase" data-background-color="#0a0a0a">
+        <div class="label">Use Case #04</div>
+        <div class="scenario">
+          You need <em>object-level permissions</em>.<br/><br/>
+          Not "can edit posts" —<br/>
+          <em>"can edit THIS post,<br/>but not that one."</em>
+        </div>
+      </section>
+      <section class="slide-tagline" data-background-color="#0a0a0a">
+        <h2>There's a<br/><span>package</span><br/>for that.</h2>
+      </section>
+      <section class="slide-package" data-background-color="#0a0a0a">
+        <div class="pkg-name">django-guardian</div>
+        <div class="rule"></div>
+        <div class="pkg-desc">
+          Per-object permissions on top of Django's auth system.<br/>
+          Assign, check, and filter by object-level rules with minimal setup.
+        </div>
+        <div class="pkg-install">pip install django-guardian</div>
+        <div class="qr-wrap">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&color=00ff41&bgcolor=0a0a0a&data=https://github.com/django-guardian/django-guardian" alt="QR Code" />
+          <div class="qr-label">
+            Scan to open<br/>
+            <a href="https://github.com/django-guardian/django-guardian">github.com/django-guardian/django-guardian</a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ══ 5: FEATURE FLAGS ══ -->
+    <section>
+      <section class="slide-usecase" data-background-color="#0a0a0a">
+        <div class="label">Use Case #05</div>
+        <div class="scenario">
+          You want to ship a new feature<br/>
+          to <em>10% of users</em> first.<br/><br/>
+          Without a redeploy.<br/>
+          Without an <em>if/else jungle</em>.
+        </div>
+      </section>
+      <section class="slide-tagline" data-background-color="#0a0a0a">
+        <h2>There's a<br/><span>package</span><br/>for that.</h2>
+      </section>
+      <section class="slide-package" data-background-color="#0a0a0a">
+        <div class="pkg-name">django-waffle</div>
+        <div class="rule"></div>
+        <div class="pkg-desc">
+          Feature flags, switches, and samples — managed via the admin.<br/>
+          Roll out to groups, percentages, or specific users. Toggle live.
+        </div>
+        <div class="pkg-install">pip install django-waffle</div>
+        <div class="qr-wrap">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&color=00ff41&bgcolor=0a0a0a&data=https://github.com/django-waffle/django-waffle" alt="QR Code" />
+          <div class="qr-label">
+            Scan to open<br/>
+            <a href="https://github.com/django-waffle/django-waffle">github.com/django-waffle/django-waffle</a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ══ 6: N+1 QUERIES ══ -->
+    <section>
+      <section class="slide-usecase" data-background-color="#0a0a0a">
+        <div class="label">Use Case #06</div>
+        <div class="scenario">
+          Your list view runs<br/>
+          <em>347 SQL queries</em>.<br/><br/>
+          You have no idea<br/>which line of code<br/>is <em>the culprit</em>.
+        </div>
+      </section>
+      <section class="slide-tagline" data-background-color="#0a0a0a">
+        <h2>There's a<br/><span>package</span><br/>for that.</h2>
+      </section>
+      <section class="slide-package" data-background-color="#0a0a0a">
+        <div class="pkg-name">django-debug-toolbar</div>
+        <div class="rule"></div>
+        <div class="pkg-desc">
+          A sidebar panel showing every SQL query, its source, timing,<br/>
+          cache hits, template context — on every request. In dev.
+        </div>
+        <div class="pkg-install">pip install django-debug-toolbar</div>
+        <div class="qr-wrap">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&color=00ff41&bgcolor=0a0a0a&data=https://github.com/django-commons/django-debug-toolbar" alt="QR Code" />
+          <div class="qr-label">
+            Scan to open<br/>
+            <a href="https://github.com/django-commons/django-debug-toolbar">github.com/django-commons/<br/>django-debug-toolbar</a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ══ 7: ENV CONFIG ══ -->
+    <section>
+      <section class="slide-usecase" data-background-color="#0a0a0a">
+        <div class="label">Use Case #07</div>
+        <div class="scenario">
+          Database URL, secret key,<br/>
+          S3 bucket name — all<br/>
+          <em>hardcoded in settings.py</em>.<br/><br/>
+          Your repo is<br/><em>a credentials dumpster</em>.
+        </div>
+      </section>
+      <section class="slide-tagline" data-background-color="#0a0a0a">
+        <h2>There's a<br/><span>package</span><br/>for that.</h2>
+      </section>
+      <section class="slide-package" data-background-color="#0a0a0a">
+        <div class="pkg-name">django-environ</div>
+        <div class="rule"></div>
+        <div class="pkg-desc">
+          Read all config from environment variables.<br/>
+          Parses URLs, booleans, lists. Twelve-factor compliant. Zero friction.
+        </div>
+        <div class="pkg-install">pip install django-environ</div>
+        <div class="qr-wrap">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&color=00ff41&bgcolor=0a0a0a&data=https://github.com/joke2k/django-environ" alt="QR Code" />
+          <div class="qr-label">
+            Scan to open<br/>
+            <a href="https://github.com/joke2k/django-environ">github.com/joke2k/django-environ</a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ══ 8: TRANSACTIONAL EMAIL ══ -->
+    <section>
+      <section class="slide-usecase" data-background-color="#0a0a0a">
+        <div class="label">Use Case #08</div>
+        <div class="scenario">
+          You need to swap from<br/>
+          SendGrid to Postmark<br/>
+          to SES — and every time<br/>it means <em>rewriting<br/>your email backend</em>.
+        </div>
+      </section>
+      <section class="slide-tagline" data-background-color="#0a0a0a">
+        <h2>There's a<br/><span>package</span><br/>for that.</h2>
+      </section>
+      <section class="slide-package" data-background-color="#0a0a0a">
+        <div class="pkg-name">django-anymail</div>
+        <div class="rule"></div>
+        <div class="pkg-desc">
+          One unified backend for SES, Mailgun, SendGrid, Postmark, Resend and more.<br/>
+          Swap providers by changing one setting. Webhooks included.
+        </div>
+        <div class="pkg-install">pip install django-anymail</div>
+        <div class="qr-wrap">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&color=00ff41&bgcolor=0a0a0a&data=https://github.com/anymail/django-anymail" alt="QR Code" />
+          <div class="qr-label">
+            Scan to open<br/>
+            <a href="https://github.com/anymail/django-anymail">github.com/anymail/django-anymail</a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ══ END ══ -->
+    <section class="slide-end" data-background-color="#0a0a0a">
+      <h2>Go explore.<br/>There's a package<br/><span style="color:var(--accent)">for everything.</span></h2>
+      <div class="rule"></div>
+      <p>
+        Full list → <a href="https://awesomedjango.org">awesomedjango.org</a><br/>
+        <br/>
+        <span style="color:#333">These slides → github.com/christoph-teichmeister/theres-a-package-for-that</span>
+      </p>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    controls: true,
+    progress: true,
+    center: false,
+    transition: 'none',
+    backgroundTransition: 'none',
+    width: 1280,
+    height: 720,
+    margin: 0,
+    plugins: []
+  });
+</script>
+</body>
+</html>
